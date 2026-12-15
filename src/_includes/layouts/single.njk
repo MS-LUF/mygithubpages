@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+<div id="wrapper">
+	<article>
+		<h2 class="major">{{ Title }}</h2>
+		{% if Image %}
+		<span class="image main"><img src="{{ ('/' + Image) | url }}" alt="{{ Title }}"></span>
+		{% endif %}
+		{{ content | safe }}
+	</article>
+	<footer id="footer">
+		<p class="copyright">&copy; {{ site.title }}</p>
+	</footer>
+</div>
+<div id="bg" aria-hidden="true"></div>

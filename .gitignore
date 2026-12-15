@@ -1,0 +1,9 @@
+node_modules/
+_site/
+.cache/
+*.log
+migration/
+Note.txt
+notes.txt
+AGENTS.md
+docs/

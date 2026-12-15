@@ -1,0 +1,22 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{% set metadata = collections.siteMetadata[0].data %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>{{ site.url }}/</loc>
+		<lastmod>{{ metadata.Date | isoDate }}</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	{% for section in collections.sections %}
+	<url>
+		<loc>{{ site.url }}/{{ section.page.fileSlug }}/</loc>
+		<lastmod>{{ metadata.Date | isoDate }}</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	{% endfor %}
+</urlset>

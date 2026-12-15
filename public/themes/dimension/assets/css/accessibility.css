@@ -1,0 +1,33 @@
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: 4px;
+}
+
+#main article:focus {
+	outline: none;
+}
+
+#main article .close {
+	box-shadow: none;
+	font-size: inherit;
+	letter-spacing: normal;
+	line-height: normal;
+	padding: 0;
+}
+
+#main article .close:hover,
+#main article .close:active {
+	background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*:before,
+	*:after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-delay: 0ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,5 @@
+<ul class="icons">
+	{% for link, icon in metadata.Social %}
+	<li><a href="{{ link }}" class="icon fa-{{ icon }}" aria-label="{{ icon }}"><span class="label">{{ icon }}</span></a></li>
+	{% endfor %}
+</ul>

@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+useHashNavigation: true
+---
+{% set metadata = collections.siteMetadata[0].data %}
+<div id="wrapper">
+	<header id="header">
+		<div class="logo" aria-hidden="true">
+			<span class="icon fa-{{ metadata.Icon }}"></span>
+		</div>
+		<div class="content">
+			<div class="inner">
+				<h1>{{ site.title }}</h1>
+				<p>{{ metadata.Description }}</p>
+			</div>
+		</div>
+		<nav aria-label="Rubriques">
+			<ul>
+				{% for section in collections.sections %}
+				<li><a href="#{{ section.page.fileSlug }}">{{ section.data.Title }}</a></li>
+				{% endfor %}
+			</ul>
+		</nav>
+	</header>
+	<div id="main">
+		{% for section in collections.sections %}
+		<article id="{{ section.page.fileSlug }}" aria-labelledby="{{ section.page.fileSlug }}-title" tabindex="-1">
+			<h2 class="major" id="{{ section.page.fileSlug }}-title">{{ section.data.Title }}</h2>
+			<span class="image main"><img src="{{ ('/' + section.data.Image) | url }}" alt="{{ section.data.Title }}"></span>
+			{{ section.content | safe }}
+			{% include "components/social.njk" %}
+		</article>
+		{% endfor %}
+	</div>
+	<footer id="footer">
+		<p class="copyright">&copy; {{ site.title }} - maj : {{ metadata.Date }}</p>
+	</footer>
+</div>
+<div id="bg" aria-hidden="true"></div>

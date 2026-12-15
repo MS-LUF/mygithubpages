@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		{% set metadata = collections.siteMetadata[0].data %}
+		{% set pageDescription = Description or metadata.Description %}
+		{% set socialImage = Image or "themes/dimension/images/bg.jpg" %}
+		<meta name="description" content="{{ pageDescription }}">
+		<meta name="keywords" content="{{ metadata.Keywords }}">
+		<meta name="author" content="{{ metadata.Author }}">
+		<meta name="robots" content="{% if site.isPreview %}noindex,nofollow{% else %}{{ Robots or metadata.Robots }}{% endif %}">
+		<title>{% if Title %}{{ Title }} | {% endif %}{{ site.title }}</title>
+		{% if page.fileSlug != "404" %}
+		<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+		{% endif %}
+		<meta property="og:locale" content="fr_FR">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="{% if Title %}{{ Title }} | {% endif %}{{ site.title }}">
+		<meta property="og:description" content="{{ pageDescription }}">
+		<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+		<meta property="og:image" content="{{ site.url }}/{{ socialImage }}">
+		<meta name="twitter:card" content="summary_large_image">
+		<link rel="stylesheet" href="{{ '/themes/dimension/assets/css/main.css' | url }}">
+		<link rel="stylesheet" href="{{ '/themes/dimension/assets/css/accessibility.css' | url }}">
+		<noscript><link rel="stylesheet" href="{{ '/themes/dimension/assets/css/noscript.css' | url }}"></noscript>
+	</head>
+	<body>
+		{{ content | safe }}
+		<script src="{{ '/themes/dimension/assets/js/jquery.min.js' | url }}"></script>
+		<script src="{{ '/themes/dimension/assets/js/skel.min.js' | url }}"></script>
+		<script src="{{ '/themes/dimension/assets/js/util.js' | url }}"></script>
+		{% if useHashNavigation %}
+		<script src="{{ '/themes/dimension/assets/js/main.js' | url }}"></script>
+		{% endif %}
+	</body>
+</html>
